@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Nguyễn Thị Khánh Linh 🌿🐛🎂</title>
+  <meta name="description" content="Thiệp sinh nhật trực tuyến chủ đề Con Sâu Xanh Lá dành riêng cho Nguyễn Thị Khánh Linh (21/01/2008) — Xinh đẹp, siêu giàu, ít buồn phiền và gặp nhiều hạnh phúc!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chúc Mừng Sinh Nhật Nguyễn Thị Khánh Linh 🌿🐛🎂" />
+  <meta property="og:description" content="Món quà sinh nhật chủ đề Con Sâu Xanh Lá dành riêng cho cô gái hay nói hay cười sinh ngày 21/01/2008 — Xinh đẹp, siêu giàu, ít buồn phiền và gặp nhiều hạnh phúc!" />
+  <meta property="og:image" content="https://an8930165-rgb.github.io/hpbd-khanh-linh/assets/images/photo-cake.jpg" />
+  <meta property="og:url" content="https://an8930165-rgb.github.io/hpbd-khanh-linh/" />
+
+  <!-- Vietnamese-friendly Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Favicon (Cute Green Caterpillar) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='18' cy='40' r='11' fill='%2356c959'/%3E%3Ccircle cx='32' cy='37' r='12' fill='%236ee062'/%3E%3Ccircle cx='46' cy='30' r='14' fill='%237ef06b'/%3E%3Ccircle cx='42' cy='27' r='2.5' fill='%23163b22'/%3E%3Ccircle cx='51' cy='27' r='2.5' fill='%23163b22'/%3E%3Cpath d='M42 33 Q46.5 38 51 33' stroke='%23163b22' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpolygon points='46,6 38,18 54,18' fill='%23ff7ba9'/%3E%3Ccircle cx='46' cy='5' r='3' fill='%23ffe36e'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen Celebration Confetti & Particle Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Floating Botanical Leaves & Sparkles Layer -->
+  <div class="ambient-garden" id="ambientGarden" aria-hidden="true"></div>
+
+  <!-- Top Vine Scroll Progress with Crawling Mini Caterpillar -->
+  <div class="vine-progress" aria-hidden="true">
+    <div class="vine-track">
+      <div class="vine-fill" id="vineFill">
+        <span class="mini-crawler" title="Con sâu xanh lá đang bò nè!">🐛</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Quick Controls -->
+  <div class="floating-controls" role="region" aria-label="Điều khiển hiệu ứng sinh nhật">
+    <button id="musicToggle" class="control-pill" type="button" aria-label="Bật hoặc tắt nhạc chúc mừng sinh nhật" title="Nhạc chúc mừng sinh nhật">
+      <span class="control-icon" id="musicIcon">🔇</span>
+      <span class="control-label" id="musicLabel">Nhạc: Tắt</span>
+    </button>
+    <button id="confettiBtn" class="control-pill control-pill--accent" type="button" aria-label="Bắn pháo hoa chúc mừng" title="Bắn pháo hoa lá xanh &amp; xu vàng!">
+      <span class="control-icon">🎉</span>
+      <span class="control-label">Pháo hoa</span>
+    </button>
+  </div>
+
+  <!-- Surprise Intro Curtain / Gift Envelope Overlay -->
+  <div class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="intro-leaves-top" aria-hidden="true">
+        <span>🌿</span><span>🍀</span><span>🍃</span>
+      </div>
+
+      <!-- Animated Intro Caterpillar Peeking -->
+      <div class="intro-mascot" aria-hidden="true">
+        <svg class="caterpillar-svg caterpillar-svg--intro" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="segGrad1" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#b7ff8f" />
+              <stop offset="60%" stop-color="#58cb54" />
+              <stop offset="100%" stop-color="#2c933a" />
+            </radialGradient>
+            <radialGradient id="segGrad2" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#c9ff9e" />
+              <stop offset="60%" stop-color="#69db5e" />
+              <stop offset="100%" stop-color="#34a242" />
+            </radialGradient>
+            <linearGradient id="hatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff8ab5" />
+              <stop offset="100%" stop-color="#ff5d96" />
+            </linearGradient>
+          </defs>
+
+          <!-- Soft Ground Leaf -->
+          <ellipse cx="140" cy="154" rx="115" ry="15" fill="rgba(26, 108, 52, 0.22)" />
+          <path d="M22 146 Q140 124 258 148 Q145 168 22 146 Z" fill="#3da74d" />
+          <path d="M40 147 Q140 143 242 148" stroke="#9df385" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+          <!-- Cute Tiny Feet -->
+          <g class="cat-feet" fill="#237c34">
+            <ellipse cx="64" cy="138" rx="8" ry="5" />
+            <ellipse cx="96" cy="141" rx="8" ry="5" />
+            <ellipse cx="128" cy="141" rx="8" ry="5" />
+            <ellipse cx="160" cy="138" rx="8" ry="5" />
+          </g>
+
+          <!-- Plump Caterpillar Body Segments -->
+          <g class="cat-body">
+            <circle cx="58" cy="116" r="22" fill="url(#segGrad1)" />
+            <circle cx="54" cy="109" r="5" fill="rgba(255,255,255,0.35)" />
+
+            <circle cx="90" cy="112" r="25" fill="url(#segGrad2)" />
+            <circle cx="84" cy="103" r="6" fill="rgba(255,255,255,0.35)" />
+            <circle cx="96" cy="122" r="4" fill="#369f42" opacity="0.55" />
+
+            <circle cx="125" cy="116" r="26" fill="url(#segGrad1)" />
+            <circle cx="119" cy="106" r="6" fill="rgba(255,255,255,0.35)" />
+            <circle cx="133" cy="126" r="4.5" fill="#2b8939" opacity="0.5" />
+
+            <circle cx="160" cy="109" r="27" fill="url(#segGrad2)" />
+            <circle cx="154" cy="99" r="6.5" fill="rgba(255,255,255,0.38)" />
+          </g>
+
+          <!-- Caterpillar Head -->
+          <g class="cat-head">
+            <!-- Antennae -->
+            <g class="cat-antenna-left">
+              <path d="M188 64 Q174 36 164 34" stroke="#2c8f3a" stroke-width="4" fill="none" stroke-linecap="round" />
+              <circle cx="163" cy="33" r="6" fill="#ffd84d" stroke="#f0a81b" stroke-width="1.5" />
+            </g>
+            <g class="cat-antenna-right">
+              <path d="M214 64 Q228 36 239 36" stroke="#2c8f3a" stroke-width="4" fill="none" stroke-linecap="round" />
+              <circle cx="240" cy="36" r="6" fill="#ff84b1" stroke="#e8588f" stroke-width="1.5" />
+            </g>
+
+            <!-- Party Hat -->
+            <g class="cat-hat" transform="rotate(8 202 58)">
+              <polygon points="200,12 179,62 222,62" fill="url(#hatGrad)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+              <path d="M189 40 L212 36" stroke="#ffe56e" stroke-width="4" stroke-linecap="round" />
+              <path d="M183 53 L218 49" stroke="#9bf57e" stroke-width="4" stroke-linecap="round" />
+              <circle cx="200" cy="10" r="7.5" fill="#ffe35e" />
+              <circle cx="198" cy="8" r="2.2" fill="#ffffff" opacity="0.8" />
+            </g>
+
+            <!-- Round Head -->
+            <circle cx="200" cy="95" r="35" fill="url(#segGrad2)" stroke="#2f9a3e" stroke-width="2" />
+            <ellipse cx="187" cy="75" rx="11" ry="6" transform="rotate(-24 187 75)" fill="rgba(255,255,255,0.38)" />
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="177" cy="104" rx="8" ry="5" fill="#ff8fb8" opacity="0.72" />
+            <ellipse cx="223" cy="104" rx="8" ry="5" fill="#ff8fb8" opacity="0.72" />
+
+            <!-- Sparkly Eyes -->
+            <g class="cat-eyes">
+              <circle cx="188" cy="91" r="6" fill="#133a20" />
+              <circle cx="190" cy="88.5" r="2.3" fill="#ffffff" />
+              <circle cx="186" cy="93.5" r="1.2" fill="#ffffff" />
+
+              <circle cx="214" cy="91" r="6" fill="#133a20" />
+              <circle cx="216" cy="88.5" r="2.3" fill="#ffffff" />
+              <circle cx="212" cy="93.5" r="1.2" fill="#ffffff" />
+            </g>
+
+            <!-- Big Joyful Open Smile -->
+            <path d="M191 103 Q201 117 211 103 Z" fill="#ff6b98" stroke="#133a20" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M194 108 Q201 113 208 108" stroke="#ffd2e1" stroke-width="2" fill="none" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="intro-kicker">💌 Thiệp Sinh Nhật Bí Mật • 21.01.2008</p>
+      <h1 class="intro-title" id="introTitle">Chào <span>Nguyễn Thị Khánh Linh</span>!</h1>
+      <p class="intro-subtitle">
+        Chú <strong>Con Sâu Xanh Lá</strong> vừa mang đến một khu vườn sinh nhật thật đặc biệt dành riêng cho cô gái <em>hay nói hay cười</em> nhất hệ mặt trời nè!
+      </p>
+
+      <div class="intro-actions">
+        <button id="openGiftBtn" class="btn-primary btn-primary--glow" type="button">
+          <span>Mở Quà Sinh Nhật Thôi!</span>
+          <span class="btn-emoji">🎂🐛</span>
+        </button>
+        <button id="openSilentBtn" class="btn-ghost-link" type="button">
+          Mở nhẹ nhàng (không bật nhạc)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Festive Leafy Bunting Garland across Top -->
+  <div class="bunting-bar" aria-hidden="true">
+    <svg viewBox="0 0 1200 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 10 Q300 58 600 18 Q900 58 1200 10" stroke="#1e7a3b" stroke-width="3" fill="none" opacity="0.65" />
+      <g>
+        <polygon points="75,20 112,26 90,62" fill="#43bc55" />
+        <polygon points="155,30 192,34 171,69" fill="#ffe169" />
+        <polygon points="238,34 275,35 256,70" fill="#ff89b5" />
+        <polygon points="325,33 362,30 345,67" fill="#7be56b" />
+        <polygon points="410,27 447,23 431,61" fill="#ffffff" />
+        <polygon points="495,21 532,18 516,56" fill="#32a84a" />
+        <polygon points="668,18 705,21 684,56" fill="#ff89b5" />
+        <polygon points="753,23 790,27 769,61" fill="#ffe169" />
+        <polygon points="838,30 875,33 855,67" fill="#43bc55" />
+        <polygon points="925,35 962,34 944,70" fill="#ffffff" />
+        <polygon points="1008,34 1045,30 1029,69" fill="#7be56b" />
+        <polygon points="1088,26 1125,20 1110,62" fill="#ff89b5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- MAIN CELEBRATION CONTENT -->
+  <main class="page-wrapper" id="mainContent">
+
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section class="hero section-pad" id="hero">
+      <div class="container hero-grid">
+        <!-- Hero Text Column -->
+        <div class="hero-copy reveal">
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            <span>Happy Birthday • 21 / 01 / 2008</span>
+            <span>🌿</span>
+          </div>
+
+          <p class="hero-script">Chúc Mừng Sinh Nhật</p>
+          <h1 class="hero-name">
+            Nguyễn Thị<br />
+            <span class="hero-name-highlight">Khánh Linh</span>
+          </h1>
+
+          <div class="hero-tags">
+            <span class="tag-chip tag-chip--green">🐛 Con Sâu Xanh Lá</span>
+            <span class="tag-chip tag-chip--gold">✨ Tuổi 19 Rực Rỡ</span>
+            <span class="tag-chip tag-chip--pink">💬 Hay Nói Hay Cười</span>
+          </div>
+
+          <p class="hero-lead">
+            Chúc cô gái mang nguồn năng lượng tươi xanh và nụ cười giòn tan nhất hôm nay bước sang tuổi mới thật <strong>xinh đẹp</strong>, sớm trở thành đại gia <strong>siêu giàu</strong>, <strong>ít buồn phiền</strong> và <strong>gặp thật nhiều hạnh phúc</strong> nhé!
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#cakeSection" class="btn-primary">
+              <span>Thổi Nến Ước Nguyện</span>
+              <span class="btn-emoji">🕯️🎂</span>
+            </a>
+            <button type="button" class="btn-secondary" id="heroCelebrateBtn">
+              <span>Tung Hoa Chúc Mừng</span>
+              <span>🎊</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase Column -->
+        <div class="hero-visual reveal">
+          <div class="hero-photo-stage">
+            <!-- Decorative Floating Leaf Stickers -->
+            <div class="floating-sticker sticker-top-left" aria-hidden="true">🍀</div>
+            <div class="floating-sticker sticker-top-right" aria-hidden="true">🎂</div>
+            <div class="floating-sticker sticker-mid-left" aria-hidden="true">✨</div>
+
+            <!-- Main Featured Portrait Card (Her holding the "Con Sâu xanh lá" cake!) -->
+            <figure class="hero-polaroid" data-lightbox-index="0" tabindex="0" role="button" aria-label="Xem ảnh lớn Khánh Linh cầm bánh sinh nhật Con Sâu Xanh Lá">
+              <div class="polaroid-tape polaroid-tape--green" aria-hidden="true"></div>
+              <div class="hero-polaroid-frame">
+                <img src="assets/images/photo-cake.jpg" alt="Nguyễn Thị Khánh Linh cười tươi cầm chiếc bánh kem Chúc mừng sinh nhật Con Sâu xanh lá" />
+              </div>
+              <figcaption class="hero-polaroid-caption">
+                <span class="caption-handwriting">Chúc mừng sinh nhật Con Sâu Xanh Lá 💚</span>
+                <span class="caption-date">21 · 01 · 2008</span>
+              </figcaption>
+            </figure>
+
+            <!-- Interactive Hero Caterpillar Mascot Buddy -->
+            <div class="hero-mascot-wrap">
+              <div class="mascot-bubble" id="mascotBubble" role="status" aria-live="polite">
+                Bấm vào tớ nè Linh ơi! 😆🌿
+              </div>
+              <button type="button" class="mascot-btn" id="heroMascotBtn" aria-label="Chạm vào chú sâu xanh lá để nghe lời chúc dễ thương">
+                <svg class="caterpillar-svg caterpillar-svg--buddy" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="heroSegGrad1" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#b7ff8f" />
+                      <stop offset="60%" stop-color="#58cb54" />
+                      <stop offset="100%" stop-color="#2c933a" />
+                    </radialGradient>
+                    <radialGradient id="heroSegGrad2" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#c9ff9e" />
+                      <stop offset="60%" stop-color="#69db5e" />
+                      <stop offset="100%" stop-color="#34a242" />
+                    </radialGradient>
+                    <linearGradient id="heroHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff8ab5" />
+                      <stop offset="100%" stop-color="#ff5d96" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="140" cy="154" rx="108" ry="13" fill="rgba(18, 92, 42, 0.22)" />
+                  <path d="M26 146 Q140 125 254 147 Q144 166 26 146 Z" fill="#329d44" />
+                  <path d="M46 146 Q140 142 236 147" stroke="#a6f78c" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+                  <g class="cat-feet" fill="#1e752f">
+                    <ellipse cx="64" cy="138" rx="8" ry="5" />
+                    <ellipse cx="96" cy="141" rx="8" ry="5" />
+                    <ellipse cx="128" cy="141" rx="8" ry="5" />
+                    <ellipse cx="160" cy="138" rx="8" ry="5" />
+                  </g>
+
+                  <g class="cat-body">
+                    <circle cx="58" cy="116" r="22" fill="url(#heroSegGrad1)" />
+                    <circle cx="54" cy="109" r="5" fill="rgba(255,255,255,0.35)" />
+                    <circle cx="90" cy="112" r="25" fill="url(#heroSegGrad2)" />
+                    <circle cx="84" cy="103" r="6" fill="rgba(255,255,255,0.35)" />
+                    <circle cx="125" cy="116" r="26" fill="url(#heroSegGrad1)" />
+                    <circle cx="119" cy="106" r="6" fill="rgba(255,255,255,0.35)" />
+                    <circle cx="160" cy="109" r="27" fill="url(#heroSegGrad2)" />
+                    <circle cx="154" cy="99" r="6.5" fill="rgba(255,255,255,0.38)" />
+                  </g>
+
+                  <g class="cat-head">
+                    <g class="cat-antenna-left">
+                      <path d="M188 64 Q174 36 164 34" stroke="#2c8f3a" stroke-width="4" fill="none" stroke-linecap="round" />
+                      <circle cx="163" cy="33" r="6" fill="#ffd84d" stroke="#f0a81b" stroke-width="1.5" />
+                    </g>
+                    <g class="cat-antenna-right">
+                      <path d="M214 64 Q228 36 239 36" stroke="#2c8f3a" stroke-width="4" fill="none" stroke-linecap="round" />
+                      <circle cx="240" cy="36" r="6" fill="#ff84b1" stroke="#e8588f" stroke-width="1.5" />
+                    </g>
+
+                    <g class="cat-hat" transform="rotate(8 202 58)">
+                      <polygon points="200,12 179,62 222,62" fill="url(#heroHatGrad)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+                      <path d="M189 40 L212 36" stroke="#ffe56e" stroke-width="4" stroke-linecap="round" />
+                      <path d="M183 53 L218 49" stroke="#9bf57e" stroke-width="4" stroke-linecap="round" />
+                      <circle cx="200" cy="10" r="7.5" fill="#ffe35e" />
+                    </g>
+
+                    <circle cx="200" cy="95" r="35" fill="url(#heroSegGrad2)" stroke="#2f9a3e" stroke-width="2" />
+                    <ellipse cx="187" cy="75" rx="11" ry="6" transform="rotate(-24 187 75)" fill="rgba(255,255,255,0.38)" />
+                    <ellipse cx="177" cy="104" rx="8" ry="5" fill="#ff8fb8" opacity="0.72" />
+                    <ellipse cx="223" cy="104" rx="8" ry="5" fill="#ff8fb8" opacity="0.72" />
+
+                    <g class="cat-eyes">
+                      <circle cx="188" cy="91" r="6" fill="#133a20" />
+                      <circle cx="190" cy="88.5" r="2.3" fill="#ffffff" />
+                      <circle cx="214" cy="91" r="6" fill="#133a20" />
+                      <circle cx="216" cy="88.5" r="2.3" fill="#ffffff" />
+                    </g>
+
+                    <path d="M191 103 Q201 117 211 103 Z" fill="#ff6b98" stroke="#133a20" stroke-width="2.2" stroke-linejoin="round" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cheerful Ribbon Ticker: Celebrating her "Hay nói hay cười" vibe -->
+      <div class="container reveal">
+        <div class="smile-meter-card">
+          <div class="smile-meter-left">
+            <span class="meter-badge">🌿 Chỉ số năng lượng của Khánh Linh</span>
+            <h2>Cô Gái <span>Hay Nói Hay Cười</span> — Mang Nắng Vào Mọi Cuộc Vui</h2>
+            <p>
+              Có một cô bạn lúc nào cũng líu lo kể chuyện, cười lên là cả không gian tự nhiên vui hẳn ra. Sinh nhật năm nay, khu vườn xanh lá này lưu giữ hết nụ cười dễ thương ấy cho Linh!
+            </p>
+          </div>
+          <div class="smile-meter-stats">
+            <div class="stat-pill">
+              <span class="stat-val">1000%</span>
+              <span class="stat-key">Độ đáng yêu &amp; vui tính</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-val">24/7</span>
+              <span class="stat-key">Líu lo kể chuyện không hết</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-val">∞</span>
+              <span class="stat-key">Nụ cười tỏa nắng mỗi ngày</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 4 CORE WISHES ==================== -->
+    <section class="wishes-section section-pad" id="wishes">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">🍀 4 Chiếc Lá May Mắn Tuổi Mới</span>
+          <h2 class="section-title">Điều Ước Dành Riêng Cho Khánh Linh</h2>
+          <p class="section-desc">
+            Chạm vào từng chiếc lá lời chúc bên dưới để mở khóa hiệu ứng may mắn siêu vui nha! ✨
+          </p>
+        </header>
+
+        <div class="wishes-grid">
+          <!-- Wish 1: Xinh đẹp -->
+          <article class="wish-card wish-card--beauty reveal" data-wish="beauty" tabindex="0" role="button" aria-label="Nhận lời chúc Xinh Đẹp">
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="28" fill="#ffe6f0" />
+                <path d="M32 14 L36 26 L48 30 L36 34 L32 46 L28 34 L16 30 L28 26 Z" fill="#ff74a6" />
+                <circle cx="48" cy="18" r="3.5" fill="#ffd449" />
+                <circle cx="17" cy="44" r="3" fill="#63d466" />
+              </svg>
+            </div>
+            <span class="wish-number">Điều ước #01</span>
+            <h3>Xinh Đẹp Rạng Ngời</h3>
+            <p>
+              Tuổi mới ngày càng xinh xắn, da mịn màng, ảnh chụp góc nào cũng lung linh "được hôm make đẹp" mỗi ngày — cứ bước ra ngoài là tỏa sáng rực rỡ!
+            </p>
+            <span class="wish-tap-hint">Chạm để tung hoa xinh đẹp 🌸</span>
+          </article>
+
+          <!-- Wish 2: Siêu giàu -->
+          <article class="wish-card wish-card--rich reveal" data-wish="rich" tabindex="0" role="button" aria-label="Nhận lời chúc Siêu Giàu">
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="28" fill="#fff5d1" />
+                <circle cx="32" cy="34" r="16" fill="#f9c22e" stroke="#d49308" stroke-width="2.5" />
+                <circle cx="32" cy="34" r="11" fill="#ffe169" stroke="#e4a411" stroke-width="1.5" stroke-dasharray="3 2" />
+                <text x="32" y="40" text-anchor="middle" font-size="16" font-weight="800" fill="#a86a00" font-family="Baloo 2, sans-serif">$</text>
+                <path d="M46 15 L48 20 L53 22 L48 24 L46 29 L44 24 L39 22 L44 20 Z" fill="#46be57" />
+              </svg>
+            </div>
+            <span class="wish-number">Điều ước #02</span>
+            <h3>Siêu Giàu — Ting Ting Mỏi Tay</h3>
+            <p>
+              Chúc Con Sâu Xanh Lá làm gì cũng hanh thông, ví tiền lúc nào cũng dày cộm, thích món gì chốt đơn món đó không cần nhìn giá — tài khoản nảy số liên tục!
+            </p>
+            <span class="wish-tap-hint">Chạm để nhận mưa xu vàng 💰</span>
+          </article>
+
+          <!-- Wish 3: Ít buồn phiền -->
+          <article class="wish-card wish-card--peace reveal" data-wish="peace" tabindex="0" role="button" aria-label="Nhận lời chúc Ít Buồn Phiền">
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="28" fill="#dff9df" />
+                <path d="M18 44 C18 24 34 15 48 16 C48 32 39 46 18 44 Z" fill="#49c259" />
+                <path d="M19 43 Q32 31 45 19" stroke="#d5ffc9" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="22" cy="21" r="4" fill="#9cf184" />
+              </svg>
+            </div>
+            <span class="wish-number">Điều ước #03</span>
+            <h3>Ít Buồn Phiền, Luôn An Yên</h3>
+            <p>
+              Thổi bay hết mọi âu lo, áp lực và những chuyện làm Linh nhíu mày. Chúc mỗi sáng thức dậy lòng đều nhẹ tênh, ăn ngon ngủ kỹ và thấy đời thật dịu dàng!
+            </p>
+            <span class="wish-tap-hint">Chạm để thổi bay muộn phiền 🍃</span>
+          </article>
+
+          <!-- Wish 4: Gặp nhiều hạnh phúc -->
+          <article class="wish-card wish-card--happy reveal" data-wish="happy" tabindex="0" role="button" aria-label="Nhận lời chúc Gặp Nhiều Hạnh Phúc">
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="28" fill="#e6f9d5" />
+                <path d="M32 47 C32 47 16 37 16 26 C16 20.5 20.5 17 25 17 C28.2 17 30.8 18.8 32 21.4 C33.2 18.8 35.8 17 39 17 C43.5 17 48 20.5 48 26 C48 37 32 47 32 47 Z" fill="#ff6b98" />
+                <circle cx="25" cy="24" r="3" fill="rgba(255,255,255,0.45)" />
+                <circle cx="49" cy="43" r="3.5" fill="#ffd84d" />
+              </svg>
+            </div>
+            <span class="wish-number">Điều ước #04</span>
+            <h3>Gặp Thật Nhiều Hạnh Phúc</h3>
+            <p>
+              Giữ mãi nụ cười giòn tan và tính cách hay nói hay cười siêu dễ mến ấy nha! Mong Linh luôn được yêu thương thật nhiều và gặp toàn điều bất ngờ ngọt ngào!
+            </p>
+            <span class="wish-tap-hint">Chạm để bung tim hạnh phúc 💖</span>
+          </article>
+        </div>
+
+        <div class="wish-progress-banner reveal" id="wishProgressBanner">
+          <span>🌿 Đã thu thập <strong id="wishCollectedCount">0 / 4</strong> chiếc lá điều ước sinh nhật!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: PHOTO SCRAPBOOK GALLERY ==================== -->
+    <section class="gallery-section section-pad" id="gallery">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">📸 Góc Lưu Giữ Nhan Sắc &amp; Nụ Cười</span>
+          <h2 class="section-title">Album Xinh Xắn Của Khánh Linh</h2>
+          <p class="section-desc">
+            Những khoảnh khắc rạng rỡ, ngọt ngào và đáng yêu nhất của cô nàng Con Sâu Xanh Lá — bấm vào từng tấm ảnh để xem phóng to nhé!
+          </p>
+        </header>
+
+        <!-- Row 1: 3 Portrait Photos -->
+        <div class="gallery-portraits">
+          <figure class="scrap-card scrap-card--tilt-left reveal" data-lightbox-index="1" tabindex="0" role="button" aria-label="Phóng to ảnh Khánh Linh mặc áo dài vàng dưới nắng chiều">
+            <div class="scrap-pin" aria-hidden="true">🌿</div>
+            <div class="scrap-img-box scrap-img-box--portrait">
+              <img src="assets/images/photo-aodai.jpg" alt="Khánh Linh duyên dáng trong tà áo dài vàng dưới ánh nắng chiều" loading="lazy" />
+            </div>
+            <figcaption class="scrap-caption">
+              <span class="scrap-tag">Nắng chiều dịu dàng</span>
+              <p>Nắng vàng cũng phải nhường độ rạng rỡ cho nàng áo dài ✨</p>
+            </figcaption>
+          </figure>
+
+          <figure class="scrap-card scrap-card--featured reveal" data-lightbox-index="0" tabindex="0" role="button" aria-label="Phóng to ảnh Khánh Linh cầm bánh kem Con Sâu Xanh Lá">
+            <div class="scrap-pin" aria-hidden="true">🐛</div>
+            <div class="scrap-img-box scrap-img-box--portrait">
+              <img src="assets/images/photo-cake.jpg" alt="Khánh Linh cầm bánh sinh nhật có dòng chữ Chúc mừng sinh nhật Con Sâu xanh lá" loading="lazy" />
+            </div>
+            <figcaption class="scrap-caption">
+              <span class="scrap-tag scrap-tag--green">Nhân vật chính 21/01</span>
+              <p>Chiếc bánh ngọt ngào cho Con Sâu Xanh Lá đáng yêu nhất 🎂</p>
+            </figcaption>
+          </figure>
+
+          <figure class="scrap-card scrap-card--tilt-right reveal" data-lightbox-index="2" tabindex="0" role="button" aria-label="Phóng to ảnh Khánh Linh tạo dáng tinh nghịch ở công viên">
+            <div class="scrap-pin" aria-hidden="true">🍀</div>
+            <div class="scrap-img-box scrap-img-box--portrait">
+              <img src="assets/images/photo-park.jpg" alt="Khánh Linh tạo dáng nhí nhảnh dễ thương giữa công viên xanh mát" loading="lazy" />
+            </div>
+            <figcaption class="scrap-caption">
+              <span class="scrap-tag">Năng lượng hay cười</span>
+              <p>Lúc nào cũng nhí nhảnh, líu lo và ngập tràn năng lượng xanh 🌿</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Row 2: 2 Landscape Close-up Portraits -->
+        <div class="gallery-landscapes">
+          <figure class="scrap-card scrap-card--wide-left reveal" data-lightbox-index="3" tabindex="0" role="button" aria-label="Phóng to ảnh cận mặt xinh xắn của Khánh Linh">
+            <div class="scrap-pin" aria-hidden="true">✨</div>
+            <div class="scrap-img-box scrap-img-box--landscape">
+              <img src="assets/images/photo-selfie-1.jpg" alt="Chân dung cận mặt dịu dàng xinh đẹp của Khánh Linh" loading="lazy" />
+            </div>
+            <figcaption class="scrap-caption">
+              <span class="scrap-tag scrap-tag--pink">Visual Tuổi 19</span>
+              <p>Xinh xắn dịu dàng — đúng chuẩn lời chúc ngày càng xinh đẹp 💖</p>
+            </figcaption>
+          </figure>
+
+          <figure class="scrap-card scrap-card--wide-right reveal" data-lightbox-index="4" tabindex="0" role="button" aria-label="Phóng to ảnh chân dung chống cằm dễ thương của Khánh Linh">
+            <div class="scrap-pin" aria-hidden="true">🌸</div>
+            <div class="scrap-img-box scrap-img-box--landscape">
+              <img src="assets/images/photo-selfie-2.jpg" alt="Khánh Linh chống cằm mỉm cười thật đáng yêu" loading="lazy" />
+            </div>
+            <figcaption class="scrap-caption">
+              <span class="scrap-tag scrap-tag--gold">Tỏa nắng mỗi ngày</span>
+              <p>Chỉ cần Linh mỉm cười là cả khu vườn xanh lá sáng bừng luôn 🌸</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: INTERACTIVE BIRTHDAY CAKE & LUCKY LEAF JAR ==================== -->
+    <section class="interactive-section section-pad" id="cakeSection">
+      <div class="container interactive-grid">
+
+        <!-- Left Card: Interactive Blow-Out Matcha & Strawberry Birthday Cake -->
+        <div class="garden-panel cake-panel reveal">
+          <span class="panel-badge">🎂 Bánh Kem Độc Quyền Của Sâu Xanh Lá</span>
+          <h2>Thổi Nến &amp; Ước Điều Ước Tuổi 19</h2>
+          <p class="panel-sub">
+            Chạm vào từng cây nến hoặc bấm nút <strong>Thổi Nến</strong> bên dưới để ước một điều thật to nha Khánh Linh!
+          </p>
+
+          <div class="cake-stage">
+            <svg class="cake-svg" id="birthdayCakeSvg" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bánh sinh nhật matcha dâu tây có 5 ngọn nến tương tác">
+              <defs>
+                <linearGradient id="cakePlate" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e9fae0" />
+                  <stop offset="50%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#d7f5cb" />
+                </linearGradient>
+                <linearGradient id="tierBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#8be97c" />
+                  <stop offset="100%" stop-color="#4cbf58" />
+                </linearGradient>
+                <linearGradient id="tierTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffb8d1" />
+                  <stop offset="100%" stop-color="#ff8fb6" />
+                </linearGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="60%" r="55%">
+                  <stop offset="0%" stop-color="#fffef2" />
+                  <stop offset="45%" stop-color="#ffe156" />
+                  <stop offset="100%" stop-color="#ff7a29" />
+                </radialGradient>
+              </defs>
+
+              <!-- Plate Shadow & Plate -->
+              <ellipse cx="180" cy="264" rx="145" ry="20" fill="rgba(16, 86, 38, 0.18)" />
+              <ellipse cx="180" cy="256" rx="142" ry="18" fill="url(#cakePlate)" stroke="#95dd88" stroke-width="2.5" />
+
+              <!-- Bottom Matcha Green Tier -->
+              <rect x="64" y="176" width="232" height="78" rx="18" fill="url(#tierBottom)" stroke="#2c923d" stroke-width="2.5" />
+              <!-- White Cream Scallop Drip on Bottom Tier -->
+              <path d="M65 186 Q82 204 99 188 Q116 208 134 188 Q152 205 170 188 Q188 209 206 188 Q224 205 242 188 Q260 207 278 188 Q287 198 295 188 L295 176 L65 176 Z" fill="#fffdf6" />
+              <!-- Cute Ribbon Plaque on Bottom Tier -->
+              <rect x="108" y="212" width="144" height="28" rx="14" fill="#fffef7" stroke="#2c923d" stroke-width="1.8" />
+              <text x="180" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#1e7634" font-family="Baloo 2, sans-serif">Con Sâu Xanh Lá 💚</text>
+
+              <!-- Top Strawberry Pink Tier (Matching her real cake!) -->
+              <rect x="96" y="114" width="168" height="66" rx="16" fill="url(#tierTop)" stroke="#e46b97" stroke-width="2.5" />
+              <!-- Cream Top Frosting Drip -->
+              <path d="M97 124 Q112 141 128 125 Q144 144 160 125 Q176 142 192 125 Q208 144 224 125 Q240 140 256 125 Q260 130 263 125 L263 114 L97 114 Z" fill="#fffaf4" />
+              <!-- Little White Hearts on Pink Tier -->
+              <text x="120" y="160" font-size="12" fill="#fff5f9">♥</text>
+              <text x="174" y="162" font-size="13" font-weight="800" fill="#ffffff" font-family="Baloo 2, sans-serif">21 · 01</text>
+              <text x="233" y="160" font-size="12" fill="#fff5f9">♥</text>
+
+              <!-- Fresh Strawberries & Mint Leaves on Top -->
+              <g class="cake-strawberries">
+                <path d="M114 114 Q106 105 117 101 Q122 108 114 114 Z" fill="#3bb64f" />
+                <ellipse cx="122" cy="110" rx="9" ry="11" fill="#e83b59" />
+                <circle cx="119" cy="108" r="1.2" fill="#ffe79a" />
+                <circle cx="124" cy="112" r="1.2" fill="#ffe79a" />
+
+                <path d="M244 114 Q252 105 241 101 Q236 108 244 114 Z" fill="#3bb64f" />
+                <ellipse cx="238" cy="110" rx="9" ry="11" fill="#e83b59" />
+                <circle cx="236" cy="108" r="1.2" fill="#ffe79a" />
+                <circle cx="241" cy="112" r="1.2" fill="#ffe79a" />
+              </g>
+
+              <!-- Tiny Cheering Green Caterpillar Sitting Next to the Cake -->
+              <g transform="translate(274, 224)">
+                <g class="cake-mini-worm">
+                  <circle cx="10" cy="24" r="9" fill="#5ad059" />
+                  <circle cx="22" cy="21" r="10" fill="#72e467" />
+                  <circle cx="35" cy="14" r="12" fill="#81ef6f" stroke="#2c923d" stroke-width="1.5" />
+                  <circle cx="31" cy="12" r="2" fill="#133a20" />
+                  <circle cx="39" cy="12" r="2" fill="#133a20" />
+                  <path d="M31 17 Q35 21 39 17" stroke="#133a20" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                  <polygon points="35,-4 29,4 41,4" fill="#ff74a6" />
+                  <circle cx="35" cy="-5" r="2.3" fill="#ffe35e" />
+                </g>
+              </g>
+
+              <!-- 5 Interactive Clickable Birthday Candles -->
+              <g class="candles-group">
+                <!-- Candle 1 -->
+                <g class="candle" data-candle="0" role="button" tabindex="0" aria-label="Thổi tắt cây nến số 1">
+                  <rect x="128" y="68" width="12" height="46" rx="4" fill="#56d061" stroke="#278c39" stroke-width="1.6" />
+                  <path d="M128 80 L140 74 M128 94 L140 88 M128 106 L140 100" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+                  <line x1="134" y1="68" x2="134" y2="61" stroke="#3c2f25" stroke-width="2" />
+                  <g class="candle-flame">
+                    <ellipse cx="134" cy="49" rx="11" ry="15" fill="rgba(255, 224, 92, 0.35)" />
+                    <path d="M134 34 C141 44 142 54 134 60 C126 54 127 44 134 34 Z" fill="url(#flameGlow)" />
+                  </g>
+                  <g class="candle-smoke">
+                    <circle cx="134" cy="52" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="138" cy="42" r="5" fill="rgba(255,255,255,0.55)" />
+                  </g>
+                </g>
+
+                <!-- Candle 2 -->
+                <g class="candle" data-candle="1" role="button" tabindex="0" aria-label="Thổi tắt cây nến số 2">
+                  <rect x="151" y="62" width="12" height="52" rx="4" fill="#ff84b1" stroke="#d95484" stroke-width="1.6" />
+                  <path d="M151 74 L163 68 M151 88 L163 82 M151 102 L163 96" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+                  <line x1="157" y1="62" x2="157" y2="55" stroke="#3c2f25" stroke-width="2" />
+                  <g class="candle-flame">
+                    <ellipse cx="157" cy="43" rx="11" ry="15" fill="rgba(255, 224, 92, 0.35)" />
+                    <path d="M157 28 C164 38 165 48 157 54 C149 48 150 38 157 28 Z" fill="url(#flameGlow)" />
+                  </g>
+                  <g class="candle-smoke">
+                    <circle cx="157" cy="46" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="161" cy="36" r="5" fill="rgba(255,255,255,0.55)" />
+                  </g>
+                </g>
+
+                <!-- Candle 3 (Center Tallest) -->
+                <g class="candle" data-candle="2" role="button" tabindex="0" aria-label="Thổi tắt cây nến số 3">
+                  <rect x="174" y="56" width="12" height="58" rx="4" fill="#ffd954" stroke="#d49c11" stroke-width="1.6" />
+                  <path d="M174 68 L186 62 M174 82 L186 76 M174 96 L186 90" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+                  <line x1="180" y1="56" x2="180" y2="49" stroke="#3c2f25" stroke-width="2" />
+                  <g class="candle-flame">
+                    <ellipse cx="180" cy="37" rx="12" ry="16" fill="rgba(255, 224, 92, 0.38)" />
+                    <path d="M180 21 C187 31 188 42 180 48 C172 42 173 31 180 21 Z" fill="url(#flameGlow)" />
+                  </g>
+                  <g class="candle-smoke">
+                    <circle cx="180" cy="40" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="184" cy="30" r="5" fill="rgba(255,255,255,0.55)" />
+                  </g>
+                </g>
+
+                <!-- Candle 4 -->
+                <g class="candle" data-candle="3" role="button" tabindex="0" aria-label="Thổi tắt cây nến số 4">
+                  <rect x="197" y="62" width="12" height="52" rx="4" fill="#ff84b1" stroke="#d95484" stroke-width="1.6" />
+                  <path d="M197 74 L209 68 M197 88 L209 82 M197 102 L209 96" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+                  <line x1="203" y1="62" x2="203" y2="55" stroke="#3c2f25" stroke-width="2" />
+                  <g class="candle-flame">
+                    <ellipse cx="203" cy="43" rx="11" ry="15" fill="rgba(255, 224, 92, 0.35)" />
+                    <path d="M203 28 C210 38 211 48 203 54 C195 48 196 38 203 28 Z" fill="url(#flameGlow)" />
+                  </g>
+                  <g class="candle-smoke">
+                    <circle cx="203" cy="46" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="207" cy="36" r="5" fill="rgba(255,255,255,0.55)" />
+                  </g>
+                </g>
+
+                <!-- Candle 5 -->
+                <g class="candle" data-candle="4" role="button" tabindex="0" aria-label="Thổi tắt cây nến số 5">
+                  <rect x="220" y="68" width="12" height="46" rx="4" fill="#56d061" stroke="#278c39" stroke-width="1.6" />
+                  <path d="M220 80 L232 74 M220 94 L232 88 M220 106 L232 100" stroke="#ffffff" stroke-width="2.2" opacity="0.85" />
+                  <line x1="226" y1="68" x2="226" y2="61" stroke="#3c2f25" stroke-width="2" />
+                  <g class="candle-flame">
+                    <ellipse cx="226" cy="49" rx="11" ry="15" fill="rgba(255, 224, 92, 0.35)" />
+                    <path d="M226 34 C233 44 234 54 226 60 C218 54 219 44 226 34 Z" fill="url(#flameGlow)" />
+                  </g>
+                  <g class="candle-smoke">
+                    <circle cx="226" cy="52" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="230" cy="42" r="5" fill="rgba(255,255,255,0.55)" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="cake-status" id="cakeStatus" role="status" aria-live="polite">
+            🕯️ Còn <strong>5</strong> ngọn nến đang sáng lung linh — nhắm mắt ước đi nào!
+          </div>
+
+          <div class="cake-actions">
+            <button type="button" class="btn-primary" id="blowAllBtn">
+              <span>Thổi Tắt Tất Cả Nến</span>
+              <span>🌬️✨</span>
+            </button>
+            <button type="button" class="btn-secondary" id="relightBtn" hidden>
+              <span>Thắp Nến Lại</span>
+              <span>🕯️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Card: Lucky Leaf Fortune Puller ("Bốc Quẻ Xanh Lá Tuổi 19") -->
+        <div class="garden-panel fortune-panel reveal">
+          <span class="panel-badge">🍀 Góc Giải Trí Cho Cô Nàng Hay Cười</span>
+          <h2>Bốc Quẻ Lá Xanh Tuổi 19</h2>
+          <p class="panel-sub">
+            Xem vũ trụ xanh lá tiên tri điều vui vẻ gì cho <strong>Khánh Linh</strong> trong năm tuổi mới này nhé!
+          </p>
+
+          <div class="fortune-stage">
+            <div class="fortune-card" id="fortuneCard" aria-live="polite">
+              <div class="fortune-card-badge" id="fortuneBadge">🌿 Quẻ Độc Quyền #19</div>
+              <div class="fortune-emoji" id="fortuneEmoji">🐛💚</div>
+              <h3 class="fortune-headline" id="fortuneHeadline">Sẵn sàng nhận vận may chưa Linh ơi?</h3>
+              <p class="fortune-body" id="fortuneBody">
+                Bấm nút bên dưới để chú sâu xanh lá chọn cho Linh một chiếc lá tiên tri siêu xịn cho tuổi 19 nhé!
+              </p>
+            </div>
+          </div>
+
+          <div class="fortune-actions">
+            <button type="button" class="btn-primary btn-primary--gold" id="drawFortuneBtn">
+              <span>Bốc Một Quẻ Lá Xanh</span>
+              <span>🍀✨</span>
+            </button>
+            <p class="fortune-counter">Đã rút <strong id="fortuneCount">0</strong> quẻ vui trong hôm nay</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: HEARTFELT BIRTHDAY LETTER ==================== -->
+    <section class="letter-section section-pad" id="letter">
+      <div class="container">
+        <article class="letter-card reveal">
+          <div class="letter-corner-leaf letter-corner-leaf--tl" aria-hidden="true">🌿</div>
+          <div class="letter-corner-leaf letter-corner-leaf--br" aria-hidden="true">🍀</div>
+
+          <div class="letter-seal" aria-hidden="true">
+            <span>🐛</span>
+          </div>
+
+          <p class="letter-date">Ngày 21 tháng 01 • Mừng Sinh Nhật Nguyễn Thị Khánh Linh</p>
+          <h2 class="letter-title">Gửi Con Sâu Xanh Lá Đáng Yêu Nhất 💌</h2>
+
+          <div class="letter-body">
+            <p>
+              <strong>Khánh Linh thân mến,</strong>
+            </p>
+            <p>
+              Chúc mừng sinh nhật cô gái sinh ngày <strong>21/01/2008</strong>! Hôm nay là một ngày thật đặc biệt để cả thế giới gửi tới Linh những điều ngọt ngào và tươi xanh nhất.
+            </p>
+            <p>
+              Điều quý giá và dễ thương nhất ở Linh chính là nguồn năng lượng <strong>hay nói hay cười</strong> lúc nào cũng tràn đầy sức sống. Chỉ cần có Linh là câu chuyện chẳng bao giờ hết vui, tiếng cười cứ thế lan tỏa làm mọi người xung quanh thấy nhẹ lòng và ấm áp hơn rất nhiều.
+            </p>
+            <p>
+              Bước sang tuổi mới, chúc <strong>Nguyễn Thị Khánh Linh</strong> của chúng ta:
+            </p>
+            <ul class="letter-wishlist">
+              <li>🌸 Luôn <strong>xinh đẹp rạng ngời</strong>, tự tin và tỏa sáng theo cách riêng của mình.</li>
+              <li>💰 Sớm thành đại gia <strong>siêu giàu</strong>, học tập – công việc thuận buồm xuôi gió, tiêu tiền không cần nghĩ!</li>
+              <li>🍃 Thật <strong>ít buồn phiền</strong>, bỏ lại hết những âu lo vụn vặt phía sau để mỗi ngày đều bình yên và vui vẻ.</li>
+              <li>🌈 Luôn <strong>gặp thật nhiều hạnh phúc</strong>, may mắn gõ cửa và được bao quanh bởi những người thương Linh thật lòng.</li>
+            </ul>
+            <p class="letter-closing">
+              Cứ mãi là chú <strong>Con Sâu Xanh Lá</strong> vô tư, líu lo, hay cười và hạnh phúc nhất nhé! Sinh nhật thật rực rỡ nha Linh! 🎂🌿💚
+            </p>
+          </div>
+
+          <div class="letter-footer">
+            <div class="letter-sign">
+              <span class="sign-label">Happy Birthday,</span>
+              <span class="sign-name">Nguyễn Thị Khánh Linh ✨</span>
+            </div>
+            <button type="button" class="btn-primary" id="finalWishBtn">
+              <span>Nhận Ôm &amp; Bắn Pháo Hoa</span>
+              <span>🎉💚</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">🌿 Khu Vườn Sinh Nhật Của Con Sâu Xanh Lá • 21/01/2008 🐛</p>
+      <p class="footer-note">Được tạo riêng dành tặng Nguyễn Thị Khánh Linh với thật nhiều niềm vui và lời chúc tốt đẹp nhất 💚</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR FULL-SIZE PHOTO VIEWING -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Ảnh trước">&#8249;</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Ảnh tiếp theo">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- Celebratory Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
